@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeContext";
 
 const NAV_LINKS = [
+  { href: "/a-propos", label: "À propos" },
   { href: "/fonctionnement", label: "Fonctionnement" },
   { href: "/securite", label: "Sécurité" },
-  // { href: "/tarifs", label: "Tarifs" },
 ];
 
 export default function Navbar() {
