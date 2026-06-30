@@ -3,8 +3,8 @@ import Link from "next/link";
 
 const FOOTER_COLS = [
   { label: "PRODUIT", links: ["Fonctionnement", "Sécurité"], hrefs: ["/fonctionnement", "/securite"] },
-  { label: "SOCIÉTÉ", links: ["À propos", "Blog"], hrefs: ["#", "#", "#"] },
-  { label: "LÉGAL", links: ["Confidentialité", "Conditions", "Contact"], hrefs: ["#", "#", "#"] },
+  { label: "SOCIÉTÉ", links: ["À propos", "Blog"], hrefs: ["/a-propos", "#"] },
+  { label: "LÉGAL", links: ["Confidentialité", "Conditions", "Contact"], hrefs: ["/confidentialite", "/conditions", "/contact"] },
 ];
 
 export default function Footer() {
