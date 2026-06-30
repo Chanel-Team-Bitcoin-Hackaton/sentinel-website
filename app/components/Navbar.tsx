@@ -6,7 +6,7 @@ import { useTheme } from "./ThemeContext";
 const NAV_LINKS = [
   { href: "/fonctionnement", label: "Fonctionnement" },
   { href: "/securite", label: "Sécurité" },
-  { href: "/tarifs", label: "Tarifs" },
+  // { href: "/tarifs", label: "Tarifs" },
 ];
 
 export default function Navbar() {

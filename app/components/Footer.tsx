@@ -2,8 +2,8 @@
 import Link from "next/link";
 
 const FOOTER_COLS = [
-  { label: "PRODUIT", links: ["Fonctionnalités", "Sécurité", "Tarifs"], hrefs: ["/fonctionnement", "/securite", "/tarifs"] },
-  { label: "SOCIÉTÉ", links: ["À propos", "Carrières", "Blog"], hrefs: ["#", "#", "#"] },
+  { label: "PRODUIT", links: ["Fonctionnement", "Sécurité"], hrefs: ["/fonctionnement", "/securite"] },
+  { label: "SOCIÉTÉ", links: ["À propos", "Blog"], hrefs: ["#", "#", "#"] },
   { label: "LÉGAL", links: ["Confidentialité", "Conditions", "Contact"], hrefs: ["#", "#", "#"] },
 ];
 

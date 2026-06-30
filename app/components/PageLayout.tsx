@@ -13,7 +13,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
       <Footer />
 
       {/* Floating theme toggle */}
-      <div style={{ position: "fixed", bottom: 20, left: "50%", transform: "translateX(-50%)", zIndex: 300, display: "flex", alignItems: "center", background: "rgba(var(--bg-rgb),0.9)", backdropFilter: "blur(14px)", border: "1px solid var(--border-strong)", borderRadius: 999, padding: 4, boxShadow: "0 8px 30px rgba(0,0,0,0.35)" }}>
+      {/* <div style={{ position: "fixed", bottom: 20, left: "50%", transform: "translateX(-50%)", zIndex: 300, display: "flex", alignItems: "center", background: "rgba(var(--bg-rgb),0.9)", backdropFilter: "blur(14px)", border: "1px solid var(--border-strong)", borderRadius: 999, padding: 4, boxShadow: "0 8px 30px rgba(0,0,0,0.35)" }}>
         <button
           onClick={toggleTheme}
           title="Basculer le thème"
@@ -21,7 +21,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
         >
           <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{theme === "dark" ? "light_mode" : "dark_mode"}</span>
         </button>
-      </div>
+      </div> */}
     </div>
   );
 }
