@@ -1,7 +1,13 @@
 "use client";
 import PageLayout from "./components/PageLayout";
+import { useLanguage } from "./components/LanguageContext";
+import { translations } from "./lib/translations";
 
 export default function LandingPage() {
+  const { lang } = useLanguage();
+  const L = translations[lang].home;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
   return (
     <PageLayout>
       {/* HERO */}
@@ -13,30 +19,30 @@ export default function LandingPage() {
           <div style={{ maxWidth: 620 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "7px 14px", background: "rgba(var(--bg-rgb),0.7)", border: "1px solid rgba(var(--accent-rgb),0.3)", borderRadius: 999, marginBottom: 34 }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--success)", display: "inline-block", animation: "sentpulse 2.4s infinite" }} />
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.18em", color: "var(--accent-ink)" }}>SENTINEL · HEARTBEAT ACTIF</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.18em", color: "var(--accent-ink)" }}>{L.badge}</span>
             </div>
             <h1 className="hero-h1" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 64, lineHeight: 1.04, letterSpacing: "-0.02em", color: "var(--text)", marginBottom: 26 }}>
-              Votre héritage numérique,<br />
-              <span style={{ fontStyle: "italic", color: "var(--accent-ink)" }}>protégé par Bitcoin.</span>
+              {L.h1}<br />
+              <span style={{ fontStyle: "italic", color: "var(--accent-ink)" }}>{L.h1italic}</span>
             </h1>
             <p style={{ fontSize: 19, lineHeight: 1.62, letterSpacing: "-0.006em", color: "var(--text-dim)", maxWidth: 520, marginBottom: 38 }}>
-              Transmettez automatiquement vos informations essentielles grâce à une preuve de vie cryptographique sur le réseau Lightning. Sans tiers de confiance, sans frais de garde.
+              {L.desc}
             </p>
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 54 }}>
-              <button className="btn-primary">
-                Créer mon testament
+              <a href={appUrl} className="btn-primary" style={{ textDecoration: "none" }}>
+                {L.ctaPrimary}
                 <span className="material-symbols-outlined" style={{ fontSize: 18 }}>arrow_forward</span>
-              </button>
+              </a>
               <button className="btn-ghost">
                 <span className="material-symbols-outlined" style={{ fontSize: 20 }}>play_circle</span>
-                Voir la démonstration
+                {L.ctaGhost}
               </button>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 34, paddingTop: 30, borderTop: "1px solid var(--hairline)", maxWidth: 520 }}>
               {[
-                { val: "256-bit", label: "Chiffrement AES" },
-                { val: "0 sat", label: "Frais de garde" },
-                { val: "∞", label: "Résilience" },
+                { val: L.stat1val, label: L.stat1label },
+                { val: L.stat2val, label: L.stat2label },
+                { val: L.stat3val, label: L.stat3label },
               ].map((stat, i) => (
                 <div key={stat.label} style={{ display: "contents" }}>
                   {i > 0 && <div style={{ width: 1, height: 40, background: "var(--hairline)" }} />}
@@ -54,9 +60,9 @@ export default function LandingPage() {
       {/* STEPS */}
       <section id="fonctionnement" style={{ maxWidth: 1200, margin: "0 auto", padding: "110px 40px" }}>
         <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 64px" }}>
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>LE PROTOCOLE</div>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 41, lineHeight: 1.12, letterSpacing: "-0.018em", color: "var(--text)", marginBottom: 18 }}>Une transition en toute sérénité</h2>
-          <p style={{ fontSize: 17, lineHeight: 1.62, color: "var(--text-dim)" }}>Trois étapes pour garantir que vos actifs parviennent aux bonnes personnes, quoi qu'il arrive.</p>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>{L.stepsTag}</div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 41, lineHeight: 1.12, letterSpacing: "-0.018em", color: "var(--text)", marginBottom: 18 }}>{L.stepsH2}</h2>
+          <p style={{ fontSize: 17, lineHeight: 1.62, color: "var(--text-dim)" }}>{L.stepsDesc}</p>
         </div>
         <div className="steps-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
           {/* Step 1 */}
@@ -65,10 +71,10 @@ export default function LandingPage() {
               <div style={{ width: 42, height: 42, borderRadius: 11, background: "rgba(var(--accent-rgb),0.12)", border: "1px solid rgba(var(--accent-rgb),0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Playfair Display', serif", fontSize: 20, color: "var(--accent-ink)" }}>1</div>
               <div style={{ height: 1, flex: 1, background: "var(--border)" }} />
             </div>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>Configurez vos secrets</h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>Importez vos phrases de récupération, mots de passe et documents sensibles dans votre coffre-fort local chiffré.</p>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>{L.step1Title}</h3>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>{L.step1Desc}</p>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 11 }}>
-              {["Seed phrases (BIP39)", "Identifiants & accès cloud", "Instructions privées"].map(item => (
+              {L.step1Items.map(item => (
                 <li key={item} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, color: "var(--text-list)" }}>
                   <span className="material-symbols-outlined filled" style={{ fontSize: 17, color: "var(--success)" }}>check_circle</span>
                   {item}
@@ -83,13 +89,13 @@ export default function LandingPage() {
               <div style={{ width: 42, height: 42, borderRadius: 11, background: "rgba(var(--accent-rgb),0.12)", border: "1px solid rgba(var(--accent-rgb),0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Playfair Display', serif", fontSize: 20, color: "var(--accent-ink)" }}>2</div>
               <div style={{ height: 1, flex: 1, background: "var(--border)" }} />
             </div>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>Choisissez vos délais</h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>Déterminez après combien de temps sans « battement de cœur » vos données doivent être libérées.</p>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>{L.step2Title}</h3>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>{L.step2Desc}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
               {[{ days: "30", active: false }, { days: "60", active: true }, { days: "90", active: false }].map(({ days, active }) => (
                 <div key={days} style={{ padding: "14px 0", textAlign: "center", border: `1px solid ${active ? "rgba(var(--accent-rgb),0.5)" : "var(--border-strong)"}`, background: active ? "rgba(var(--accent-rgb),0.08)" : "transparent", borderRadius: 10 }}>
                   <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 18, color: active ? "var(--accent-ink)" : "var(--text)" }}>{days}</div>
-                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: "0.1em", color: active ? "var(--accent-ink)" : "var(--text-muted)", marginTop: 4 }}>JOURS</div>
+                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: "0.1em", color: active ? "var(--accent-ink)" : "var(--text-muted)", marginTop: 4 }}>{L.step2Days}</div>
                 </div>
               ))}
             </div>
@@ -101,8 +107,8 @@ export default function LandingPage() {
               <div style={{ width: 42, height: 42, borderRadius: 11, background: "rgba(var(--accent-rgb),0.12)", border: "1px solid rgba(var(--accent-rgb),0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Playfair Display', serif", fontSize: 20, color: "var(--accent-ink)" }}>3</div>
               <div style={{ height: 1, flex: 1, background: "var(--border)" }} />
             </div>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>Prouvez votre vie</h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>Chaque semaine, un simple paiement de 1 satoshi via Lightning réinitialise votre compteur Sentinel.</p>
+            <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 23, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 12 }}>{L.step3Title}</h3>
+            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 22 }}>{L.step3Desc}</p>
             <div style={{ background: "var(--panel-inner)", border: "1px solid var(--border)", borderRadius: 12, padding: 16, display: "flex", alignItems: "center", gap: 14 }}>
               <div style={{ width: 38, height: 38, borderRadius: 10, background: "rgba(var(--accent-rgb),0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <span className="material-symbols-outlined filled" style={{ fontSize: 20, color: "var(--accent)" }}>bolt</span>
@@ -111,7 +117,7 @@ export default function LandingPage() {
                 <div style={{ height: 6, width: "100%", background: "var(--border)", borderRadius: 99, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: "72%", background: "linear-gradient(90deg,var(--accent),var(--accent-soft))", borderRadius: 99 }} />
                 </div>
-                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.06em", color: "var(--text-muted)", marginTop: 8 }}>PROCHAIN HEARTBEAT · 4 JOURS</div>
+                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.06em", color: "var(--text-muted)", marginTop: 8 }}>{L.step3Next}</div>
               </div>
             </div>
           </div>
@@ -122,20 +128,15 @@ export default function LandingPage() {
       <section id="securite" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--bg-soft)" }}>
         <div className="arch-grid" style={{ maxWidth: 1200, margin: "0 auto", padding: "110px 40px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }}>
           <div>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>ARCHITECTURE</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>{L.zkTag}</div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 41, lineHeight: 1.12, letterSpacing: "-0.018em", color: "var(--text)", marginBottom: 20 }}>
-              Une conception <span style={{ fontStyle: "italic" }}>Zero-Knowledge</span>
+              {L.zkH2Line1} <span style={{ fontStyle: "italic" }}>{L.zkH2Italic}</span>
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.65, color: "var(--text-dim)", marginBottom: 38 }}>
-              Nous ne possédons pas vos clés. Nous ne voyons pas vos secrets. Tout est chiffré localement sur votre machine avant d'être distribué sur notre infrastructure.
+              {L.zkDesc}
             </p>
             <div className="arch-features" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-              {[
-                { icon: "verified_user", title: "Chiffrement client", desc: "Vos données quittent le navigateur déjà chiffrées en AES-256-GCM." },
-                { icon: "vpn_key", title: "Zéro connaissance", desc: "Aucun administrateur ne peut accéder au contenu de votre coffre." },
-                { icon: "hub", title: "Décentralisation", desc: "Le réseau Lightning fournit une preuve d'existence infalsifiable." },
-                { icon: "terminal", title: "Open source", desc: "Le code de notre client est auditable par tous sur GitHub." },
-              ].map(({ icon, title, desc }) => (
+              {L.zkFeatures.map(({ icon, title, desc }) => (
                 <div key={title} className="arch-card">
                   <span className="material-symbols-outlined" style={{ fontSize: 22, color: "var(--accent)", flexShrink: 0 }}>{icon}</span>
                   <div>
@@ -152,7 +153,7 @@ export default function LandingPage() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 16, borderBottom: "1px solid var(--border)", marginBottom: 20 }}>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.12em", color: "var(--accent-ink)" }}>PROTOCOL_V2.0</span>
                 <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "var(--success)", display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--success)", display: "inline-block" }} />ENCRYPTED
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--success)", display: "inline-block" }} />{L.zkEncrypted}
                 </span>
               </div>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, lineHeight: 1.9, color: "var(--text-faint)", wordBreak: "break-all" }}>
@@ -162,7 +163,7 @@ export default function LandingPage() {
                 <div style={{ flex: 1, height: 4, background: "var(--border)", borderRadius: 99, overflow: "hidden" }}>
                   <div style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,var(--accent),var(--accent-soft))", animation: "glowfade 3s ease-in-out infinite" }} />
                 </div>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "var(--text-dim)" }}>SECURE</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "var(--text-dim)" }}>{L.zkSecure}</span>
               </div>
             </div>
           </div>
@@ -172,25 +173,23 @@ export default function LandingPage() {
       {/* TESTIMONIALS */}
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "110px 40px", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 56, alignItems: "start" }} className="testimonials-grid">
         <div>
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>CONFIANCE</div>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.24em", color: "var(--accent-ink)", marginBottom: 18 }}>{L.testimonialsTag}</div>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 37, lineHeight: 1.15, letterSpacing: "-0.018em", color: "var(--text)", marginBottom: 18 }}>
-            Ils nous confient<br />leur futur.
+            {L.testimonialsH2Line1}<br />
+            {L.testimonialsH2Line2}
           </h2>
-          <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 28 }}>Des investisseurs Bitcoin de la première heure aux entrepreneurs tech d'aujourd'hui.</p>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 28 }}>{L.testimonialsDesc}</p>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ display: "flex" }}>
               {["J","M","A"].map((l, i) => (
                 <div key={l} style={{ width: 38, height: 38, borderRadius: "50%", border: "2px solid var(--bg)", background: i===1?"rgba(var(--accent-rgb),0.25)":"var(--avatar-bg)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: i===1?"var(--accent-ink)":"var(--text-body)", marginLeft: i>0?-12:0 }}>{l}</div>
               ))}
             </div>
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "var(--text-muted)" }}>+ 12 000 gardiens</span>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: "var(--text-muted)" }}>{L.testimonialsCounter}</span>
           </div>
         </div>
         <div className="testimonials-cards" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-          {[
-            { quote: "« Sentinel a résolu ma plus grande angoisse : que devient mon Bitcoin si je disparais demain ? Le heartbeat via Lightning est tout simplement génial. »", name: "Alexandre D.", role: "Entrepreneur Web3" },
-            { quote: "« Une interface épurée pour une technologie complexe. J'apprécie que mes bénéficiaires n'aient rien à payer : tout est pré-configuré. »", name: "Sarah K.", role: "Bitcoin Investor" },
-          ].map(({ quote, name, role }) => (
+          {L.testimonialsCards.map(({ quote, name, role }) => (
             <div key={name} className="testimonial-card">
               <div style={{ display: "flex", gap: 3, color: "var(--accent)", marginBottom: 18 }}>
                 {[...Array(5)].map((_,i) => <span key={i} className="material-symbols-outlined filled" style={{ fontSize: 17 }}>star</span>)}
@@ -207,14 +206,14 @@ export default function LandingPage() {
       <section id="tarifs" style={{ borderTop: "1px solid var(--border)", background: "var(--bg-soft)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "90px 40px", textAlign: "center" }}>
           <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 500, fontSize: 39, lineHeight: 1.15, letterSpacing: "-0.018em", color: "var(--text)", marginBottom: 16 }}>
-            Commencez à protéger votre héritage<br />
-            <span style={{ fontStyle: "italic", color: "var(--accent-ink)" }}>en quelques minutes.</span>
+            {L.ctaH2}<br />
+            <span style={{ fontStyle: "italic", color: "var(--accent-ink)" }}>{L.ctaH2italic}</span>
           </h2>
-          <p style={{ fontSize: 16, color: "var(--text-dim)", marginBottom: 32 }}>Aucune carte bancaire. Vos secrets ne quittent jamais votre appareil en clair.</p>
-          <button className="btn-primary" style={{ fontSize: 15, padding: "15px 30px" }}>
-            Créer mon testament
+          <p style={{ fontSize: 16, color: "var(--text-dim)", marginBottom: 32 }}>{L.ctaDesc}</p>
+          <a href={appUrl} className="btn-primary" style={{ textDecoration: "none", fontSize: 15, padding: "15px 30px" }}>
+            {L.ctaBtn}
             <span className="material-symbols-outlined" style={{ fontSize: 18 }}>arrow_forward</span>
-          </button>
+          </a>
         </div>
       </section>
     </PageLayout>

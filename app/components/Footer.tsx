@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
-
-const FOOTER_COLS = [
-  { label: "PRODUIT", links: ["Fonctionnement", "Sécurité"], hrefs: ["/fonctionnement", "/securite"] },
-  { label: "SOCIÉTÉ", links: ["À propos", "Blog"], hrefs: ["/a-propos", "#"] },
-  { label: "LÉGAL", links: ["Confidentialité", "Conditions", "Contact"], hrefs: ["/confidentialite", "/conditions", "/contact"] },
-];
+import { useLanguage } from "./LanguageContext";
+import { translations } from "../lib/translations";
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const L = translations[lang].footer;
+
   return (
     <footer style={{ borderTop: "1px solid var(--border)" }}>
       <div className="footer-grid" style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 40px 40px", display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 32 }}>
@@ -19,13 +18,13 @@ export default function Footer() {
             <span style={{ fontFamily: "'Playfair Display', serif", fontSize: 19, color: "var(--text)" }}>Sentinel</span>
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--text-muted)", maxWidth: 280, marginBottom: 16 }}>
-            La garde de votre héritage numérique simplifiée. Sécurisé par la preuve de travail.
+            {L.tagline}
           </p>
           <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: "var(--text-faint)" }}>
-            © 2026 Sentinel Custody · AES-256-GCM
+            {L.copyright}
           </p>
         </div>
-        {FOOTER_COLS.map(({ label, links, hrefs }) => (
+        {L.cols.map(({ label, links, hrefs }) => (
           <div key={label}>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.12em", color: "var(--text-muted)", marginBottom: 16 }}>{label}</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>

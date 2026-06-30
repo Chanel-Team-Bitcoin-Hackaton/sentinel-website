@@ -2,16 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeContext";
-
-const NAV_LINKS = [
-  { href: "/a-propos", label: "À propos" },
-  { href: "/fonctionnement", label: "Fonctionnement" },
-  { href: "/securite", label: "Sécurité" },
-];
+import { useLanguage } from "./LanguageContext";
+import { translations } from "../lib/translations";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const { lang, toggleLang } = useLanguage();
   const pathname = usePathname();
+  const L = translations[lang].nav;
+
+  const NAV_LINKS = [
+    { href: "/a-propos", label: L.apropos },
+    { href: "/fonctionnement", label: L.fonctionnement },
+    { href: "/securite", label: L.securite },
+  ];
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
   return (
     <header style={{ position: "sticky", top: 0, zIndex: 100, background: "var(--header-bg)", backdropFilter: "blur(16px)", borderBottom: "1px solid var(--border)" }}>
@@ -53,11 +59,23 @@ export default function Navbar() {
 
         {/* Actions */}
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button className="btn-primary" style={{ fontSize: 14, padding: "10px 20px" }}>Créer mon testament</button>
-          {/* <button style={{ background: "none", border: "none", color: "var(--text)", fontSize: 14, fontWeight: 500, cursor: "pointer", fontFamily: "'Inter', sans-serif" }}>Connexion</button> */}
+          <a
+            href={appUrl}
+            className="btn-primary"
+            style={{ textDecoration: "none", fontSize: 14, padding: "10px 20px" }}
+          >
+            {L.cta}
+          </a>
+          <button
+            onClick={toggleLang}
+            title={lang === "fr" ? "Switch to English" : "Passer en français"}
+            style={{ border: "1px solid var(--border-strong)", cursor: "pointer", background: "transparent", color: "var(--text-dim)", height: 36, borderRadius: 7, padding: "0 10px", fontSize: 12, fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", letterSpacing: "0.06em", transition: "color .2s, border-color .2s" }}
+          >
+            {lang === "fr" ? "EN" : "FR"}
+          </button>
           <button
             onClick={toggleTheme}
-            title="Basculer le thème"
+            title={L.toggleTheme}
             style={{ border: "none", cursor: "pointer", background: "transparent", color: "var(--text-dim)", width: 36, height: 36, borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", transition: "color .2s" }}
           >
             <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{theme === "dark" ? "light_mode" : "dark_mode"}</span>
