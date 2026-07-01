@@ -28,7 +28,7 @@ export default function TarifsPage() {
       </section>
 
       {/* PRICING TIERS */}
-      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "100px 40px" }}>
+      <section style={{ maxWidth: 1200, margin: "0 auto", padding: "100px 40px 60px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24, alignItems: "stretch" }}>
           {L.tiers.map((tier) => (
             <div
@@ -53,27 +53,18 @@ export default function TarifsPage() {
               )}
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, color: "var(--text)", marginBottom: 16 }}>{tier.name}</h3>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 8 }}>
-                <span style={{ fontSize: 42, fontWeight: 600, color: "var(--text)", lineHeight: 1 }}>{tier.priceFCFA}</span>
-                <span style={{ fontSize: 18, color: "var(--text-dim)" }}>{L.fcfaLabel}</span>
+                <span style={{ fontSize: 42, fontWeight: 600, color: "var(--text)", lineHeight: 1 }}>{tier.priceUSD}</span>
                 <span style={{ fontSize: 16, color: "var(--text-muted)" }}>/ {tier.period}</span>
               </div>
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "var(--accent-ink)", marginBottom: 24 }}>
-                {tier.priceSats} sats
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: "var(--accent-ink)", marginBottom: 4 }}>
+                {tier.priceSats}
               </div>
-              <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--text-dim)", marginBottom: 32, flex: 1 }}>{tier.desc}</p>
-
-              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 40px 0", display: "flex", flexDirection: "column", gap: 16 }}>
-                {tier.features.map((feat, i) => (
-                  <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                    <span className="material-symbols-outlined filled" style={{ fontSize: 20, color: feat.ok ? "var(--success)" : "var(--border-strong)", flexShrink: 0 }}>
-                      {feat.ok ? "check_circle" : "cancel"}
-                    </span>
-                    <span style={{ fontSize: 15, color: feat.ok ? "var(--text-list)" : "var(--text-muted)", textDecoration: feat.ok ? "none" : "line-through" }}>
-                      {feat.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 24 }}>
+                {tier.priceFCFA} {L.fcfaLabel} / {tier.period}
+              </div>
+              <p style={{ fontSize: 14, lineHeight: 1.6, color: tier.highlight ? "var(--success)" : "var(--text-dim)", marginBottom: 32, flex: 1, fontWeight: tier.highlight ? 600 : 400 }}>
+                {tier.note}
+              </p>
 
               <a
                 href={appUrl}
@@ -84,6 +75,21 @@ export default function TarifsPage() {
               </a>
             </div>
           ))}
+        </div>
+
+        {/* INCLUDED IN ALL PLANS */}
+        <div style={{ marginTop: 56, background: "var(--panel)", border: "1px solid var(--border)", borderRadius: 20, padding: "36px 40px" }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, letterSpacing: "0.14em", color: "var(--accent-ink)", marginBottom: 20, textTransform: "uppercase" }}>
+            {L.includedTitle}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            {L.includedFeatures.map((feature, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <span className="material-symbols-outlined filled" style={{ fontSize: 18, color: "var(--success)", flexShrink: 0 }}>check_circle</span>
+                <span style={{ fontSize: 14, lineHeight: 1.5, color: "var(--text-list)" }}>{feature}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

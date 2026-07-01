@@ -12,9 +12,10 @@ export default function Navbar() {
   const L = translations[lang].nav;
 
   const NAV_LINKS = [
-    { href: "/a-propos", label: L.apropos },
     { href: "/fonctionnement", label: L.fonctionnement },
     { href: "/securite", label: L.securite },
+    { href: "/tarifs", label: L.tarifs },
+    { href: "/a-propos", label: L.apropos },
   ];
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
